@@ -1,0 +1,1799 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8" />
+  <title>MasterExpert — сервісний центр у Харкові</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="MasterExpert — сервісний центр у Харкові. Ремонт телевізорів, смартфонів, кавоварок різних брендів, ноутбуків та іншої електроніки. Професійна діагностика, чесні ціни, гарантія." />
+  <style>
+    :root {
+      --bg: #020617;
+      --bg-elevated: #02081b;
+      --bg-soft: #050b21;
+      --accent: #2563eb;
+      --accent-2: #38bdf8;
+      --accent-soft: rgba(37, 99, 235, 0.18);
+      --accent-soft-2: rgba(56, 189, 248, 0.16);
+      --text-main: #f9fafb;
+      --text-muted: #9ca3af;
+      --text-soft: #6b7280;
+      --border: #1f2937;
+      --border-soft: rgba(148, 163, 184, 0.32);
+      --danger: #ef4444;
+      --success: #22c55e;
+      --radius-lg: 18px;
+      --radius-xl: 24px;
+      --shadow-soft: 0 30px 80px rgba(15, 23, 42, 0.75);
+      --max-width: 1160px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.24) 0, transparent 55%),
+        radial-gradient(circle at bottom right, rgba(37, 99, 235, 0.30) 0, transparent 55%),
+        linear-gradient(135deg, #020617, #020617 45%, #020617 100%);
+      color: var(--text-main);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    .page-wrap {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* Навігація */
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(18px);
+      background: linear-gradient(to bottom, rgba(2, 6, 23, 0.96), rgba(2, 6, 23, 0.88));
+      border-bottom: 1px solid rgba(15, 23, 42, 0.9);
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+    }
+
+    .navbar-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .navbar-logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 30% 0, #e5e7eb 0, transparent 40%),
+        linear-gradient(135deg, #2563eb, #38bdf8);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 5px rgba(37, 99, 235, 0.36);
+      font-weight: 700;
+      font-size: 18px;
+      letter-spacing: -0.04em;
+    }
+
+    .navbar-logo-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1px;
+    }
+
+    .navbar-logo-text-main {
+      font-weight: 650;
+      letter-spacing: 0.02em;
+      font-size: 15px;
+    }
+
+    .navbar-logo-text-sub {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    .navbar-links {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      font-size: 14px;
+    }
+
+    .navbar-links a {
+      position: relative;
+      padding: 4px 0;
+      color: var(--text-muted);
+      transition: color 0.14s ease;
+    }
+
+    .navbar-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      transition: width 0.18s ease;
+    }
+
+    .navbar-links a:hover {
+      color: var(--text-main);
+    }
+
+    .navbar-links a.active::after {
+      width: 100%;
+    }
+
+    .navbar-phone {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 13px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.92);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      color: #e5e7eb;
+    }
+
+    .navbar-phone-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.32);
+    }
+
+    .navbar-burger {
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      cursor: pointer;
+    }
+
+    .navbar-burger span {
+      width: 20px;
+      height: 2px;
+      border-radius: 999px;
+      background: #e5e7eb;
+    }
+
+    .navbar-mobile {
+      display: none;
+      border-top: 1px solid rgba(15, 23, 42, 0.9);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.92) 0, rgba(15, 23, 42, 0.98) 55%, #020617 100%);
+    }
+
+    .navbar-mobile-inner {
+      padding: 10px 20px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .navbar-mobile-inner a {
+      color: var(--text-muted);
+    }
+
+    .navbar-mobile-inner a:hover {
+      color: var(--text-main);
+    }
+
+    @media (max-width: 880px) {
+      .navbar-links,
+      .navbar-phone {
+        display: none;
+      }
+
+      .navbar-burger {
+        display: flex;
+      }
+    }
+
+    /* Кнопки */
+
+    .btn {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      text-decoration: none;
+      white-space: nowrap;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease, color 0.12s ease;
+    }
+
+    .btn-primary {
+      background: radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.18) 0, transparent 45%),
+        linear-gradient(135deg, var(--accent), var(--accent-2));
+      color: #ffffff;
+      box-shadow: 0 18px 40px rgba(37, 99, 235, 0.8);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 22px 46px rgba(37, 99, 235, 0.95);
+    }
+
+    .btn-outline {
+      background: rgba(15, 23, 42, 0.94);
+      border-color: rgba(148, 163, 184, 0.6);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      background: rgba(15, 23, 42, 1);
+      border-color: var(--accent);
+      box-shadow: 0 10px 30px rgba(15, 23, 42, 0.9);
+      transform: translateY(-1px);
+    }
+
+    .btn .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: #22c55e;
+      box-shadow: 0 0 0 5px rgba(34, 197, 94, 0.35);
+    }
+
+    /* HERO */
+
+    .hero {
+      padding: 40px 0 56px;
+    }
+
+    .hero-inner {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 32px;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px 5px 5px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.95);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 18px;
+    }
+
+    .hero-badge-dot {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 0, #f9fafb 0, #22c55e 20%, #16a34a 55%, #052e16 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 6px rgba(34, 197, 94, 0.25);
+    }
+
+    .hero-badge-dot span {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #bbf7d0;
+    }
+
+    .hero-title {
+      font-size: clamp(28px, 4.4vw, 38px);
+      line-height: 1.06;
+      letter-spacing: -0.04em;
+      margin-bottom: 14px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 15px;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+      max-width: 560px;
+    }
+
+    .hero-subtitle strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 18px;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-meta strong {
+      color: #e5e7eb;
+      font-weight: 600;
+    }
+
+    .hero-meta-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.48);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hero-meta-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: #22c55e;
+    }
+
+    .hero-right {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top, rgba(15, 23, 42, 0.92) 0, rgba(15, 23, 42, 0.8) 55%, transparent 100%),
+        radial-gradient(circle at bottom, rgba(15, 23, 42, 0.96) 0, rgba(15, 23, 42, 0.75) 65%, transparent 100%);
+      border: 1px solid var(--border-soft);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 18px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .hero-right-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .hero-right-title {
+      font-size: 14px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      color: var(--text-muted);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pill-dot-tv,
+    .pill-dot-coffee,
+    .pill-dot-laptop,
+    .pill-dot-phone {
+      width: 7px;
+      height: 7px;
+    }
+
+    .pill-dot-tv {
+      border-radius: 2px;
+      background: linear-gradient(135deg, #22d3ee, #0ea5e9);
+    }
+
+    .pill-dot-coffee {
+      border-radius: 50%;
+      background: linear-gradient(135deg, #f97316, #ea580c);
+    }
+
+    .pill-dot-laptop {
+      border-radius: 1px;
+      background: linear-gradient(135deg, #a855f7, #7c3aed);
+    }
+
+    .pill-dot-phone {
+      border-radius: 1px;
+      background: linear-gradient(135deg, #22c55e, #16a34a);
+    }
+
+    .hero-stats {
+      margin-top: 6px;
+      padding: 10px 12px;
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.25) 0, transparent 55%),
+        rgba(15, 23, 42, 0.96);
+      border: 1px solid rgba(129, 140, 248, 0.42);
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      font-size: 11px;
+    }
+
+    .hero-stat-label {
+      color: var(--text-muted);
+      margin-bottom: 3px;
+    }
+
+    .hero-stat-value {
+      font-size: 16px;
+      font-weight: 600;
+      color: #e5e7eb;
+    }
+
+    .hero-stat-sub {
+      font-size: 10px;
+      color: var(--text-soft);
+    }
+
+    .hero-notes {
+      font-size: 11px;
+      color: var(--text-muted);
+      border-top: 1px dashed rgba(75, 85, 99, 0.8);
+      padding-top: 10px;
+      margin-top: 4px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hero-notes strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    @media (max-width: 880px) {
+      .hero-inner {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-right {
+        order: -1;
+      }
+
+      .hero {
+        padding-top: 26px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .hero {
+        padding-top: 20px;
+      }
+    }
+
+    /* Заголовки секцій */
+
+    .section {
+      padding: 40px 0;
+    }
+
+    .section-header {
+      margin-bottom: 22px;
+    }
+
+    .section-kicker {
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--text-soft);
+      margin-bottom: 6px;
+    }
+
+    .section-title {
+      font-size: 22px;
+      letter-spacing: -0.03em;
+      margin-bottom: 6px;
+    }
+
+    .section-subtitle {
+      font-size: 14px;
+      color: var(--text-muted);
+      max-width: 480px;
+    }
+
+    /* Про сервіс */
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 26px;
+    }
+
+    .about-text p {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+    }
+
+    .about-list {
+      list-style: none;
+      padding-left: 0;
+      margin-top: 6px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    .about-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+
+    .about-list li span {
+      margin-top: 4px;
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    .about-card {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top, rgba(37, 99, 235, 0.35) 0, transparent 60%),
+        rgba(15, 23, 42, 0.98);
+      border: 1px solid rgba(129, 140, 248, 0.45);
+      box-shadow: var(--shadow-soft);
+      padding: 18px 16px 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .about-card-title {
+      font-weight: 600;
+      margin-bottom: 2px;
+    }
+
+    .about-card-row {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .about-chip-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .chip {
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.40);
+      background: rgba(15, 23, 42, 0.96);
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 880px) {
+      .about-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Послуги */
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      border-radius: var(--radius-lg);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-soft);
+      padding: 16px 15px 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .service-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 4px;
+    }
+
+    .service-card-title {
+      font-size: 15px;
+      font-weight: 600;
+    }
+
+    .service-card-tag {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(37, 99, 235, 0.5);
+    }
+
+    .service-card ul {
+      list-style: none;
+      padding-left: 0;
+      color: var(--text-muted);
+    }
+
+    .service-card ul li {
+      margin-bottom: 3px;
+      display: flex;
+      gap: 6px;
+    }
+
+    .service-card ul li::before {
+      content: "•";
+      color: var(--accent-2);
+      margin-top: 0;
+    }
+
+    @media (max-width: 980px) {
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Ціни */
+
+    .prices-card {
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 14px;
+      box-shadow: 0 18px 40px rgba(15, 23, 42, 0.9);
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th,
+    td {
+      text-align: left;
+      padding: 8px 6px;
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    th {
+      font-weight: 600;
+      color: #e5e7eb;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    td.price {
+      text-align: right;
+      white-space: nowrap;
+    }
+
+    .prices-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Галерея */
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .gallery-item {
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.4) 0, transparent 55%),
+        linear-gradient(135deg, #020617, #020617);
+      border: 1px solid var(--border-soft);
+      padding: 12px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .gallery-item-image {
+      border-radius: 12px;
+      background:
+        radial-gradient(circle at 20% 0, rgba(248, 250, 252, 0.18) 0, transparent 40%),
+        linear-gradient(135deg, #020617, #020617 40%, #020617 100%);
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-soft);
+      font-size: 11px;
+      text-align: center;
+    }
+
+    .gallery-item-title {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .gallery-item-meta {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .gallery-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Відгуки */
+
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .review-card {
+      border-radius: 16px;
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid var(--border-soft);
+      padding: 12px 12px 10px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .review-name {
+      font-weight: 600;
+      font-size: 13px;
+    }
+
+    .review-tag {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .review-stars {
+      color: #facc15;
+      font-size: 12px;
+      margin: 2px 0;
+    }
+
+    .review-text {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    @media (max-width: 980px) {
+      .reviews-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .reviews-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* FAQ */
+
+    .faq-list {
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.96);
+      border: 1px solid var(--border-soft);
+      padding: 10px 10px 6px;
+    }
+
+    .faq-item {
+      border-bottom: 1px solid rgba(31, 41, 55, 0.9);
+    }
+
+    .faq-item:last-child {
+      border-bottom: none;
+    }
+
+    .faq-question {
+      padding: 10px 8px;
+      font-size: 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      cursor: pointer;
+      gap: 8px;
+    }
+
+    .faq-question span {
+      font-weight: 500;
+    }
+
+    .faq-toggle {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 1px solid rgba(148, 163, 184, 0.6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      color: var(--text-soft);
+      flex-shrink: 0;
+    }
+
+    .faq-answer {
+      padding: 0 8px 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+      display: none;
+    }
+
+    .faq-item.open .faq-answer {
+      display: block;
+    }
+
+    .faq-item.open .faq-toggle {
+      border-color: var(--accent);
+      color: #e5e7eb;
+    }
+
+    /* Контакти */
+
+    .contacts-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+      gap: 24px;
+    }
+
+    .contacts-card {
+      border-radius: var(--radius-xl);
+      background: rgba(15, 23, 42, 0.98);
+      border: 1px solid var(--border-soft);
+      padding: 16px 16px 14px;
+      font-size: 13px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .contacts-row {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .contacts-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-soft);
+    }
+
+    .contacts-value {
+      font-size: 13px;
+    }
+
+    .contacts-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+
+    .contacts-link-pill {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 1);
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .contacts-link-pill:hover {
+      border-color: var(--accent);
+      color: #e5e7eb;
+    }
+
+    .map-card {
+      border-radius: var(--radius-xl);
+      background:
+        radial-gradient(circle at top left, rgba(56, 189, 248, 0.30) 0, transparent 55%),
+        linear-gradient(135deg, #020617, #020617 45%, #020617 100%);
+      border: 1px solid var(--border-soft);
+      padding: 14px;
+      font-size: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      box-shadow: var(--shadow-soft);
+    }
+
+    .map-card-title {
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .map-embed-wrapper {
+      position: relative;
+      width: 100%;
+      height: 0;
+      padding-bottom: 56.25%;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(30, 64, 175, 0.9);
+      background: #020617;
+    }
+
+    .map-embed-wrapper iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    @media (max-width: 880px) {
+      .contacts-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Форма */
+
+    .form {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px 12px;
+      margin-top: 10px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-label {
+      color: var(--text-soft);
+    }
+
+    .form-input,
+    .form-textarea {
+      border-radius: 10px;
+      border: 1px solid rgba(31, 41, 55, 0.95);
+      background: rgba(15, 23, 42, 0.96);
+      color: var(--text-main);
+      font-size: 13px;
+      padding: 8px 9px;
+      outline: none;
+      transition: border-color 0.14s ease, box-shadow 0.14s ease, background 0.14s ease;
+      resize: vertical;
+      min-height: 38px;
+    }
+
+    .form-textarea {
+      min-height: 70px;
+    }
+
+    .form-input:focus,
+    .form-textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 1px rgba(37, 99, 235, 0.6);
+      background: #020617;
+    }
+
+    .form-footer {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      margin-top: 4px;
+    }
+
+    .form-note {
+      font-size: 11px;
+      color: var(--text-soft);
+    }
+
+    @media (max-width: 640px) {
+      .form {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Футер */
+
+    .footer {
+      margin-top: auto;
+      padding: 18px 0 24px;
+      border-top: 1px solid rgba(15, 23, 42, 0.96);
+      background: radial-gradient(circle at top, rgba(15, 23, 42, 0.98) 0, #020617 50%, #020617 100%);
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 14px;
+      justify-content: space-between;
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .footer-links a {
+      color: var(--text-soft);
+    }
+
+    .footer-links a:hover {
+      color: #e5e7eb;
+    }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <!-- Навбар -->
+  <header class="navbar">
+    <div class="container navbar-inner">
+      <div class="navbar-logo">
+        <div class="navbar-logo-mark">M</div>
+        <div class="navbar-logo-text">
+          <div class="navbar-logo-text-main">MasterExpert</div>
+          <div class="navbar-logo-text-sub">сервісний центр у Харкові</div>
+        </div>
+      </div>
+      <nav class="navbar-links" aria-label="Головна навігація">
+        <a href="#home" class="nav-link active">Головна</a>
+        <a href="#about" class="nav-link">Про сервіс</a>
+        <a href="#services" class="nav-link">Послуги</a>
+        <a href="#prices" class="nav-link">Ціни</a>
+        <a href="#gallery" class="nav-link">Роботи</a>
+        <a href="#contacts" class="nav-link">Контакти</a>
+      </nav>
+      <a href="tel:+380509906265" class="navbar-phone">
+        <span class="navbar-phone-dot"></span>
+        <span>+38 (050) 990 62 65</span>
+      </a>
+      <button class="navbar-burger" type="button" aria-label="Меню">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+    <div class="navbar-mobile" id="navbar-mobile">
+      <div class="navbar-mobile-inner">
+        <a href="#home" class="nav-link">Головна</a>
+        <a href="#about" class="nav-link">Про сервіс</a>
+        <a href="#services" class="nav-link">Послуги</a>
+        <a href="#prices" class="nav-link">Ціни</a>
+        <a href="#gallery" class="nav-link">Роботи</a>
+        <a href="#contacts" class="nav-link">Контакти</a>
+        <a href="tel:+380509906265">Зателефонувати майстру</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="hero">
+      <div class="container hero-inner">
+        <div>
+          <div class="hero-badge">
+            <div class="hero-badge-dot"><span></span></div>
+            Працюємо для Харкова • сервісний центр MasterExpert
+          </div>
+          <h1 class="hero-title">
+            Професійний ремонт <span>телевізорів, смартфонів, кавоварок різних брендів та ноутбуків</span> у Харкові
+          </h1>
+          <p class="hero-subtitle">
+            Виконуємо діагностику, ремонт та обслуговування техніки з повагою до кожного клієнта.
+            Ми надаємо <strong>гарантію на виконані роботи та встановлені запчастини</strong> і чесно пояснюємо, що було зроблено.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacts" class="btn btn-primary">
+              <span class="dot"></span>
+              Записатися на ремонт
+            </a>
+            <a href="#services" class="btn btn-outline">
+              Переглянути всі послуги
+            </a>
+          </div>
+          <div class="hero-meta">
+            <span><strong>Понад дванадцять років</strong> досвіду ремонту складної електроніки</span>
+            <span>•</span>
+            <span>Прийом техніки за попереднім дзвінком та домовленістю з майстром</span>
+          </div>
+          <div class="hero-meta-badge">
+            <span class="hero-meta-badge-dot"></span>
+            м. Харків, вулиця Харківських дивізій, будинок 14, корпус 2
+          </div>
+        </div>
+
+        <aside class="hero-right" aria-label="Коротке резюме сервісного центру">
+          <div class="hero-right-header">
+            <div>
+              <div class="hero-right-title">MasterExpert — сервісний центр</div>
+              <div>Ремонт телевізорів, смартфонів, кавоварок та ноутбуків</div>
+            </div>
+            <div>UA • Харків</div>
+          </div>
+          <div class="hero-pills">
+            <div class="pill">
+              <span class="pill-dot-tv"></span>
+              Телевізори — діагностика, прошивка, ремонт підсвітки та блоків живлення
+            </div>
+            <div class="pill">
+              <span class="pill-dot-phone"></span>
+              Смартфони — заміна дисплеїв, акумуляторів, роз’ємів та ремонт після пошкоджень
+            </div>
+            <div class="pill">
+              <span class="pill-dot-coffee"></span>
+              Кавоварки різних брендів — обслуговування, ремонт, усунення протікань
+            </div>
+            <div class="pill">
+              <span class="pill-dot-laptop"></span>
+              Ноутбуки — перегрів, чистка, заміна матриць і модернізація
+            </div>
+          </div>
+          <div class="hero-stats">
+            <div>
+              <div class="hero-stat-label">Років досвіду</div>
+              <div class="hero-stat-value">12+</div>
+              <div class="hero-stat-sub">ремонт телевізорів, кавоварок, ноутбуків, смартфонів</div>
+            </div>
+            <div>
+              <div class="hero-stat-label">Гарантія</div>
+              <div class="hero-stat-value">до 180 днів</div>
+              <div class="hero-stat-sub">на роботи та запчастини</div>
+            </div>
+            <div>
+              <div class="hero-stat-label">Основні напрямки</div>
+              <div class="hero-stat-value">4</div>
+              <div class="hero-stat-sub">телевізори, смартфони, кавоварки, ноутбуки</div>
+            </div>
+          </div>
+          <div class="hero-notes">
+            <div><strong>Діагностика</strong> дозволяє оцінити стан техніки та погодити вартість ремонту до початку робіт.</div>
+            <div>Ми не нав’язуємо зайвих послуг і детально пояснюємо, які роботи виконані і які деталі замінені.</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Про сервіс -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Про сервіс</div>
+          <h2 class="section-title">Сервісний центр MasterExpert</h2>
+          <p class="section-subtitle">
+            Ми спеціалізуємося на ремонті телевізорів, смартфонів, кавоварок різних брендів, ноутбуків та іншої електроніки.
+            Працюємо офіційно як фізична особа-підприємець і відповідально ставимося до кожного замовлення.
+          </p>
+        </div>
+        <div class="about-grid">
+          <div class="about-text">
+            <p>
+              Сервісний центр MasterExpert знаходиться у місті Харків. Ми розуміємо, що техніка є важливою частиною
+              повсякденного життя, тому ремонтуємо її максимально якісно та у погоджені строки.
+            </p>
+            <p>
+              При зверненні ви отримуєте чесну діагностику, попереднє погодження вартості та прозорий список робіт.
+              Після завершення ремонту ми видаємо техніку разом з гарантією і рекомендаціями щодо подальшої експлуатації.
+            </p>
+            <ul class="about-list">
+              <li><span></span><div>Офіційний статус підприємця та особиста відповідальність за результат.</div></li>
+              <li><span></span><div>Досвід роботи з популярними брендами телевізорів, кавоварок, смартфонів та ноутбуків.</div></li>
+              <li><span></span><div>Спілкування без посередників — безпосередньо з майстром, який виконує роботи.</div></li>
+              <li><span></span><div>Гарантійні зобов’язання на виконані роботи та встановлені деталі.</div></li>
+            </ul>
+          </div>
+          <aside class="about-card" aria-label="Основні параметри сервісу">
+            <div class="about-card-title">Основні параметри сервісного центру</div>
+            <div class="about-card-row">
+              <div>
+                <div>Форма роботи</div>
+                <div class="chip" style="margin-top:4px;">фізична особа-підприємець</div>
+              </div>
+              <div>
+                <div>Місто</div>
+                <div class="chip" style="margin-top:4px;">Харків</div>
+              </div>
+            </div>
+            <div class="about-card-row">
+              <div>
+                <div>Напрямки ремонту</div>
+                <div class="chip" style="margin-top:4px;">телевізори, смартфони, кавоварки, ноутбуки</div>
+              </div>
+              <div>
+                <div>Прийом техніки</div>
+                <div class="chip" style="margin-top:4px;">за попереднім дзвінком</div>
+              </div>
+            </div>
+            <div class="about-chip-row">
+              <div class="chip">повага до клієнта</div>
+              <div class="chip">чесні умови</div>
+              <div class="chip">акуратне поводження з технікою</div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Послуги -->
+    <section id="services" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Послуги</div>
+          <h2 class="section-title">Основні послуги сервісного центру</h2>
+          <p class="section-subtitle">
+            Виконуємо повний комплекс робіт: від початкової діагностики до складного ремонту та профілактичного обслуговування.
+          </p>
+        </div>
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Ремонт телевізорів</div>
+              <div class="service-card-tag">Телевізори</div>
+            </div>
+            <ul>
+              <li>Діагностика несправностей з поясненням причин виходу з ладу.</li>
+              <li>Оновлення програмного забезпечення, налаштування каналів та параметрів зображення.</li>
+              <li>Ремонт блоків живлення та основних плат керування.</li>
+              <li>Заміна або ремонт підсвітки матриці та відновлення зображення.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Ремонт смартфонів</div>
+              <div class="service-card-tag">Смартфони</div>
+            </div>
+            <ul>
+              <li>Діагностика смартфона з попереднім узгодженням вартості ремонту.</li>
+              <li>Заміна дисплейних модулів, скла, акумуляторів та роз’ємів зарядки.</li>
+              <li>Ремонт після механічних пошкоджень, ударів та часткового потрапляння вологи (за можливості).</li>
+              <li>Відновлення роботи кнопок, мікрофона, динаміків та інших елементів.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Ремонт кавоварок</div>
+              <div class="service-card-tag">Кавоварки</div>
+            </div>
+            <ul>
+              <li>Обслуговування та ремонт кавоварок різних брендів, включно з професійними моделями.</li>
+              <li>Заміна жорен, ущільнювачів, клапанів та інших зношених деталей.</li>
+              <li>Усунення протікань, відновлення герметичності та правильного тиску.</li>
+              <li>Планова профілактика для продовження терміну служби кавоварки.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Ремонт ноутбуків</div>
+              <div class="service-card-tag">Ноутбуки</div>
+            </div>
+            <ul>
+              <li>Повна діагностика апаратної частини з урахуванням фактичного стану компонентів.</li>
+              <li>Чистка системи охолодження, заміна термопасти та перевірка температурних режимів.</li>
+              <li>Заміна матриці, клавіатури, накопичувачів та оперативної пам’яті.</li>
+              <li>Відновлення роботи після залиття рідиною (у межах технічної можливості).</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Профілактичне обслуговування</div>
+              <div class="service-card-tag">Профілактика</div>
+            </div>
+            <ul>
+              <li>Планова профілактика кавоварок, телевізорів, ноутбуків та іншої техніки.</li>
+              <li>Чистка від пилу, перевірка вузлів та оновлення параметрів роботи.</li>
+              <li>Рекомендації щодо коректної експлуатації техніки в реальних умовах.</li>
+              <li>Контроль стану техніки до появи критичних несправностей.</li>
+            </ul>
+          </article>
+
+          <article class="service-card">
+            <div class="service-card-header">
+              <div class="service-card-title">Консультації</div>
+              <div class="service-card-tag">Підтримка</div>
+            </div>
+            <ul>
+              <li>Оцінка доцільності ремонту з урахуванням вартості нової техніки.</li>
+              <li>Пояснення ризиків та можливих варіантів відновлення при складних випадках.</li>
+              <li>Поради щодо вибору техніки, якщо ремонт є економічно недоцільним.</li>
+              <li>Відповіді на запитання про догляд та правильне використання техніки.</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Ціни -->
+    <section id="prices" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Ціни</div>
+          <h2 class="section-title">Орієнтовна вартість основних робіт</h2>
+          <p class="section-subtitle">
+            Кінцева вартість залежить від моделі техніки та фактичного стану деталей.
+            Точну ціну ми озвучуємо після діагностики та погодження з вами.
+          </p>
+        </div>
+        <div class="prices-card">
+          <table aria-label="Таблиця орієнтовних цін на послуги">
+            <thead>
+            <tr>
+              <th>Послуга</th>
+              <th>Опис</th>
+              <th class="price">Вартість від</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr>
+              <td>Діагностика телевізора</td>
+              <td>Перевірка основних вузлів з поясненням причин несправності.</td>
+              <td class="price">300 грн</td>
+            </tr>
+            <tr>
+              <td>Оновлення програмного забезпечення телевізора</td>
+              <td>Прошивка, налаштування каналів та параметрів зображення.</td>
+              <td class="price">400 грн</td>
+            </tr>
+            <tr>
+              <td>Заміна підсвітки матриці телевізора</td>
+              <td>Заміна елементів підсвітки з розбиранням панелі та контролем роботи.</td>
+              <td class="price">1200 грн</td>
+            </tr>
+            <tr>
+              <td>Ремонт кавоварки</td>
+              <td>Усунення типових несправностей, пов’язаних з механічними вузлами та протіканням.</td>
+              <td class="price">800 грн</td>
+            </tr>
+            <tr>
+              <td>Профілактика кавоварки</td>
+              <td>Чистка від накипу та відкладень, перевірка вузлів.</td>
+              <td class="price">600 грн</td>
+            </tr>
+            <tr>
+              <td>Ремонт смартфона</td>
+              <td>Заміна дисплея, акумулятора або роз’єму зарядки залежно від моделі.</td>
+              <td class="price">500 грн</td>
+            </tr>
+            <tr>
+              <td>Чистка ноутбука з заміною термопасти</td>
+              <td>Чистка системи охолодження та оновлення термопасти.</td>
+              <td class="price">500 грн</td>
+            </tr>
+            <tr>
+              <td>Заміна матриці ноутбука</td>
+              <td>Підбір сумісної матриці з акуратною установкою.</td>
+              <td class="price">900 грн</td>
+            </tr>
+            </tbody>
+          </table>
+          <div class="prices-note">
+            Зазначені ціни є орієнтовними і можуть змінюватися залежно від моделі техніки, складності ремонту та вартості
+            комплектуючих. Остаточну вартість ви отримуєте після діагностики та погодження з майстром.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Галерея -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Роботи</div>
+          <h2 class="section-title">Приклади виконаних робіт</h2>
+          <p class="section-subtitle">
+            Кілька прикладів типових ситуацій, з якими звертаються до сервісного центру. За потреби можна додати реальні фотографії.
+          </p>
+        </div>
+        <div class="gallery-grid">
+          <article class="gallery-item">
+            <div class="gallery-item-image">
+              Місце для фотографій телевізора до та після відновлення зображення і заміни підсвітки.
+            </div>
+            <div class="gallery-item-title">Відновлення зображення на телевізорі</div>
+            <div class="gallery-item-meta">
+              Заміна підсвітки, перевірка блоку живлення, налаштування яскравості та контрасту.
+            </div>
+          </article>
+
+          <article class="gallery-item">
+            <div class="gallery-item-image">
+              Місце для фотографій кавоварки з розібраними, очищеними та відремонтованими вузлами.
+            </div>
+            <div class="gallery-item-title">Повне обслуговування кавоварки</div>
+            <div class="gallery-item-meta">
+              Заміна зношених деталей, усунення протікань, чистка гідросистеми та перевірка якості напою.
+            </div>
+          </article>
+
+          <article class="gallery-item">
+            <div class="gallery-item-image">
+              Місце для фотографій смартфона після заміни розбитого дисплея та корпусу.
+            </div>
+            <div class="gallery-item-title">Заміна дисплея смартфона</div>
+            <div class="gallery-item-meta">
+              Установка нового дисплейного модуля з перевіркою сенсора, підсвітки та правильності збирання.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Відгуки -->
+    <section id="reviews" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Відгуки</div>
+          <h2 class="section-title">Враження клієнтів від сервісу</h2>
+          <p class="section-subtitle">
+            Ми цінуємо довіру і раді, коли клієнти діляться враженнями після ремонту техніки.
+          </p>
+        </div>
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-name">Олег, Харків</div>
+            <div class="review-tag">ремонт телевізора</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">
+              Телевізор перестав вмикатися. У сервісному центрі MasterExpert провели діагностику, відремонтували блок живлення
+              і пояснили, що саме було зроблено. Після ремонту телевізор працює стабільно. Дякую за відповідальний підхід.
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-name">Ірина</div>
+            <div class="review-tag">ремонт кавоварки</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">
+              Кавоварка почала протікати і гірше готувати напій. Майстер уважно оглянув кавоварку, замінив зношені ущільнювачі,
+              почистив систему і дав поради щодо правильної експлуатації. Приємно працювати з людиною, яка пояснює кожен крок.
+            </div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-name">Максим</div>
+            <div class="review-tag">ремонт смартфона</div>
+            <div class="review-stars">★★★★★</div>
+            <div class="review-text">
+              Смартфон випадково впав і розбився дисплей. У сервісі замінили модуль, перевірили сенсор і всі функції.
+              Все зробили акуратно, без подряпин і зайвих слідів розбирання. Залишився задоволений результатом.
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Запитання та відповіді</div>
+          <h2 class="section-title">Поширені запитання клієнтів</h2>
+          <p class="section-subtitle">
+            Якщо ви не знайшли відповідь на своє запитання, зателефонуйте або напишіть, і ми надамо детальну консультацію.
+          </p>
+        </div>
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Чи потрібно записуватися заздалегідь, щоб привезти техніку?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              Щоб уникнути черги та зайвого очікування, бажано попередньо зателефонувати або написати.
+              Так ми зможемо підготуватися до прийому техніки та уточнити орієнтовний час огляду.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Скільки часу займає діагностика і чи оплачується вона окремо?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              Тривалість діагностики залежить від типу техніки та складності несправності.
+              У багатьох випадках попередній результат можна озвучити протягом того ж дня.
+              Вартість діагностики входить у загальну суму ремонту, якщо ви погоджуєтеся на виконання робіт.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Яку гарантію ви надаєте на виконані роботи?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              Гарантія залежить від типу робіт та використаних запчастин.
+              На більшість ремонтів ми надаємо гарантію від тридцяти до ста вісімдесяти днів.
+              Умови гарантії проговорюються індивідуально до початку ремонту.
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-question" type="button">
+              <span>Що робити, якщо ремонт виявиться недоцільним або занадто дорогим?</span>
+              <span class="faq-toggle">+</span>
+            </button>
+            <div class="faq-answer">
+              Якщо вартість ремонту наближається до вартості нової техніки, ми чесно повідомляємо про це
+              і пояснюємо можливі ризики. Ви самі приймаєте рішення: ремонтувати техніку чи розглянути варіант її заміни.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контакти -->
+    <section id="contacts" class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Контакти</div>
+          <h2 class="section-title">Як зв’язатися з сервісним центром</h2>
+          <p class="section-subtitle">
+            Зателефонуйте або напишіть, щоб узгодити час прийому техніки. Бажано коротко описати несправність.
+          </p>
+        </div>
+        <div class="contacts-grid">
+          <div class="contacts-card">
+            <div class="contacts-row">
+              <div class="contacts-label">Назва сервісу</div>
+              <div class="contacts-value">
+               Сервісний центр MasterExpert.
+              </div>
+            </div>
+            <div class="contacts-row">
+              <div class="contacts-label">Адреса</div>
+              <div class="contacts-value">
+                Україна, місто Харків, вулиця Харківських дивізій, будинок 14, корпус 2.
+              </div>
+            </div>
+            <div class="contacts-row">
+              <div class="contacts-label">Телефон</div>
+              <div class="contacts-value">
+                <a href="tel:+380509906265">+38 (050) 990 62 65</a>
+              </div>
+            </div>
+            <div class="contacts-row">
+              <div class="contacts-label">Режим роботи</div>
+              <div class="contacts-value">
+                Понеділок – п’ятниця: з 09:00 до 19:00.<br>
+                Субота: з 10:00 до 17:00.<br>
+                Неділя: за попередньою домовленістю або вихідний.
+              </div>
+            </div>
+
+            <div class="contacts-links">
+              <a class="contacts-link-pill" href="tel:+380509906265">Зателефонувати майстру</a>
+              <a class="contacts-link-pill" href="#form">Надіслати текстову заявку</a>
+            </div>
+
+            <form id="contact-form" class="form" action="https://api.web3forms.com/submit" method="POST">
+  <!-- Web3Forms access key -->
+  <input type="hidden" name="access_key" value="7c38f80d-bb1a-4a72-978e-845d66c313d7">
+
+  <div class="form-field">
+    <label class="form-label" for="name">Ваше ім’я</label>
+    <input class="form-input" type="text" id="name" name="name" required />
+  </div>
+
+  <div class="form-field">
+    <label class="form-label" for="phone">Контактний номер телефону</label>
+    <input class="form-input" type="tel" id="phone" name="phone" required />
+  </div>
+
+  <div class="form-field full">
+    <label class="form-label" for="device">Модель техніки</label>
+    <input class="form-input" id="device" name="device" required />
+  </div>
+
+  <div class="form-field full">
+    <label class="form-label" for="message">Короткий опис несправності</label>
+    <textarea class="form-textarea" id="message" name="message" required></textarea>
+  </div>
+
+  <div class="form-footer">
+    <button class="btn btn-primary" type="submit">
+      <span class="dot"></span>
+      Надіслати заявку
+    </button>
+    <div class="form-note">
+      Заявка надсилається через Web3Forms. Ви отримаєте лист на свою пошту з усіма даними клієнта.
+    </div>
+    <div id="form-result" style="font-size:11px;color:var(--text-muted);"></div>
+  </div>
+          </form>
+          </div>
+
+          <aside class="map-card" aria-label="Розташування сервісного центру">
+            <div class="map-card-title">Розташування сервісного центру на мапі</div>
+            <div class="map-embed-wrapper">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2566.8370645715563!2d36.32896441332046!3d49.958158871383475!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x41270bc5c9b405c3%3A0x10122f8b652a46a6!2sMaster%20Expert!5e0!3m2!1suk!2sua!4v1764198296468!5m2!1suk!2sua"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+              </iframe>
+            </div>
+            <div style="font-size:11px;color:var(--text-muted);">
+              При плануванні візиту, будь ласка, зателефонуйте заздалегідь, щоб уточнити час і підтвердити наявність майстра на місці.
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Футер -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <div>
+        © <span id="year"></span> MasterExpert, сервісний центр у Харкові.  
+        Усі права застережено.
+      </div>
+      <div class="footer-links">
+        <span>Фізична особа-підприємець Готовецкис Олексій Ігорович.</span>
+      </div>
+    </div>
+  </footer>
+</div>
+
+<script>
+  // Рік у футері
+  document.getElementById("year").textContent = new Date().getFullYear().toString();
+
+  // Мобільне меню
+  const burger = document.querySelector(".navbar-burger");
+  const mobileMenu = document.getElementById("navbar-mobile");
+  burger.addEventListener("click", () => {
+    const isOpen = mobileMenu.style.display === "block";
+    mobileMenu.style.display = isOpen ? "none" : "block";
+  });
+
+  // Закриття мобільного меню при виборі пункту
+  mobileMenu.querySelectorAll("a").forEach(link => {
+    link.addEventListener("click", () => {
+      mobileMenu.style.display = "none";
+    });
+  });
+
+  // Підсвічування активного пункту меню
+  const sections = document.querySelectorAll("main section[id]");
+  const navLinks = document.querySelectorAll(".nav-link");
+
+  function updateActiveLink() {
+    let currentId = "home";
+    const scrollPosition = window.scrollY + 80;
+    sections.forEach(section => {
+      if (scrollPosition >= section.offsetTop && scrollPosition < section.offsetTop + section.offsetHeight) {
+        currentId = section.id;
+      }
+    });
+    navLinks.forEach(link => {
+      if (link.getAttribute("href") === "#" + currentId) {
+        link.classList.add("active");
+      } else {
+        link.classList.remove("active");
+      }
+    });
+  }
+
+  window.addEventListener("scroll", updateActiveLink);
+  updateActiveLink();
+
+  // Розкриття елементів FAQ
+  document.querySelectorAll(".faq-item").forEach(item => {
+    const button = item.querySelector(".faq-question");
+    button.addEventListener("click", () => {
+      item.classList.toggle("open");
+    });
+  });
+</script>
+</body>
+</html>
